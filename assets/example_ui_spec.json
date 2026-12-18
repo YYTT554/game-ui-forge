@@ -1,0 +1,81 @@
+{
+  "specVersion": "1.0",
+  "screen": "主菜单",
+  "engine": "any",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "exportScale": 2,
+    "safeArea": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
+  },
+  "assets": [
+    { "id": "icon_skull", "path": "assets/skull.png", "format": "png", "alpha": true, "slice": null },
+    { "id": "icon_key", "path": "assets/key.png", "format": "png", "alpha": true, "slice": null }
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "name": "画板_主菜单",
+      "type": "frame",
+      "parent": "root",
+      "x": 0, "y": 0, "width": 640, "height": 360,
+      "anchor": { "h": "center", "v": "center" },
+      "fills": [{ "type": "solid", "color": "#0A0910", "alpha": 1 }],
+      "children": ["wall", "title", "btn_start"]
+    },
+    {
+      "id": "wall",
+      "name": "石砖墙背景",
+      "type": "rect",
+      "parent": "root",
+      "x": 0, "y": 0, "width": 640, "height": 312,
+      "anchor": { "h": "stretch", "v": "top" },
+      "fills": [{ "type": "solid", "color": "#24212E", "alpha": 1 }]
+    },
+    {
+      "id": "title",
+      "name": "标题_深渊地牢",
+      "type": "text",
+      "parent": "root",
+      "x": 220, "y": 96, "width": 200, "height": 40,
+      "anchor": { "h": "center", "v": "center" },
+      "fills": [],
+      "text": {
+        "value": "深渊地牢",
+        "fontFamily": "PixelGlyph",
+        "fontSize": 28,
+        "fontWeight": 700,
+        "color": "#D4AF37",
+        "align": "center",
+        "lineHeight": 32
+      }
+    },
+    {
+      "id": "btn_start",
+      "name": "按钮_开始游戏",
+      "type": "button",
+      "parent": "root",
+      "x": 220, "y": 176, "width": 200, "height": 32,
+      "anchor": { "h": "center", "v": "center" },
+      "fills": [{ "type": "solid", "color": "#8A6D1F", "alpha": 1 }],
+      "stroke": { "color": "#D4AF37", "width": 2, "alpha": 1 },
+      "text": {
+        "value": "开始游戏",
+        "fontFamily": "PixelGlyph",
+        "fontSize": 13,
+        "fontWeight": 700,
+        "color": "#E8DCC0",
+        "align": "center",
+        "lineHeight": 18
+      }
+    }
+  ],
+  "interactions": [
+    { "source": "btn_start", "trigger": "click", "action": "navigate", "target": "02-冒险模式" }
+  ],
+  "meta": {
+    "sourceFile": "Pixso/像素地牢主菜单",
+    "pixsoNodeId": "<节点 GUID>",
+    "exportedAt": "2026-12-10T16:00:00+08:00"
+  }
+}

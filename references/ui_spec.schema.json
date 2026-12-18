@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ui_spec.schema.json",
+  "title": "ui_spec - 引擎中立界面参数格式",
+  "type": "object",
+  "required": ["specVersion", "screen", "engine", "canvas", "nodes"],
+  "properties": {
+    "specVersion": { "type": "string", "const": "1.0" },
+    "screen": { "type": "string", "minLength": 1 },
+    "engine": { "type": "string", "const": "any" },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "exportScale": { "type": "number", "exclusiveMinimum": 0 },
+        "safeArea": {
+          "type": "object",
+          "properties": {
+            "top": { "type": "number" },
+            "right": { "type": "number" },
+            "bottom": { "type": "number" },
+            "left": { "type": "number" }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "format": { "type": "string" },
+          "alpha": { "type": "boolean" },
+          "slice": { "type": ["object", "null"] }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "parent", "x", "y", "width", "height"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["frame", "rect", "ellipse", "text", "image", "button", "group"] },
+          "parent": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "width": { "type": "number" },
+          "height": { "type": "number" },
+          "anchor": {
+            "type": "object",
+            "properties": {
+              "h": { "enum": ["left", "center", "right", "stretch"] },
+              "v": { "enum": ["top", "center", "bottom", "stretch"] }
+            }
+          },
+          "fills": { "type": "array" },
+          "stroke": { "type": "object" },
+          "radius": { "type": "number" },
+          "text": {
+            "type": "object",
+            "properties": {
+              "value": { "type": "string" },
+              "fontFamily": { "type": "string" },
+              "fontSize": { "type": "number" },
+              "fontWeight": { "type": "number" },
+              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "align": { "enum": ["left", "center", "right"] },
+              "lineHeight": { "type": "number" }
+            }
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "assetId": { "type": ["string", "null"] },
+              "fit": { "type": "string" }
+            }
+          },
+          "visible": { "type": "boolean" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "zOrder": { "type": "number" },
+          "children": { "type": "array" }
+        }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "trigger", "action", "target"],
+        "properties": {
+          "source": { "type": "string" },
+          "trigger": { "type": "string" },
+          "action": { "enum": ["navigate", "openOverlay", "close", "changeState", "playSound", "custom"] },
+          "target": { "type": "string" }
+        }
+      }
+    },
+    "meta": { "type": "object" }
+  }
+}
