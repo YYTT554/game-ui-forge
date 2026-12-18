@@ -94,6 +94,16 @@ scripts/
 assets/                     示例 ui_spec 与 Pixso 复刻脚本
 ```
 
+## 实测证据
+
+三张截图来自同一条像素地牢主菜单验证链路，均已裁掉工具界面外壳，只保留画布内容：
+
+| 阶段 | 截图 |
+|---|---|
+| Pixso 手工复刻稿（可编辑分层，非贴图） | ![Pixso 复刻稿](assets/evidence_01_pixso_rebuild.png) |
+| UE 5.8 UMG 落地（贴图 / 按钮 / 装饰全部显示） | ![UE UMG 落地](assets/evidence_02_ue_umg.png) |
+| 反例：`code_to_design` 自动转换（拱门退化为黑块、图标变方块） | ![自动转换反例](assets/evidence_03_code_to_design_fail.png) |
+
 ## 已知限制
 
 - UE 5.8 引擎无内置 CJK 字体，中文靠 Slate 字体回退显示；正式打包前需自备中文字体。
